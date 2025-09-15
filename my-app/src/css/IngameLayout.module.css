@@ -1,0 +1,139 @@
+.background {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #e8dcc7 58%, #b98c58 100%);
+  background-image: url('../assets/BG_2.png');
+  background-position: center center;
+  background-size: cover;
+  opacity: 0.95;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 0;
+}
+
+.frameBox {
+  width: 1152px;
+  height: 648px;
+  margin: 42px auto 36px auto;
+  background: #fff8f0;
+  border: 3px solid #000;
+  border-radius: 32px;
+  box-shadow: 0 8px 32px #b98c5828;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* 상단 바 - 로고, 제목, 버튼3개 */
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px; /* 위아래 padding 제거하고 좌우만 */
+  height: 72px; /* 높이 좀 줄임 */
+  border-bottom: 2px solid #ccb386; /* 아래 경계선 추가로 구분감 */
+  background: #fff; /* 흰 배경으로 고정 */
+  border-top-left-radius: 29px; /* 테두리 둥글게 이어짐 */
+  border-top-right-radius: 29px;
+  box-shadow: 0 1px 3px #ccb38688;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.logo {
+  min-width: 60px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  margin-right: 7px;
+}
+.logo img {
+  height: 56px;
+}
+
+.roomTitle {
+  /* flex: 1; */
+  width: 400px;
+  text-align: left;
+  font-size: 20px;
+  font-weight: 900;
+  color: #543312;
+  letter-spacing: 1.2px;
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 2.5px solid #b02c1b;    /* 테두리 색상: 진한 브라운/레드 */
+  /* border-radius: 5px; */
+  /* margin: 10px 10px; */
+  padding: 5px 16px;
+}
+
+.roomSettingsBtn {
+  padding: 8px 16px;
+  background: #b02c1b;
+  color: #fff;
+  border: 2px solid #b02c1b;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.14s;
+  margin-right: 340px;
+}
+.roomSettingsBtn:hover {
+  background: #943021;
+  color: #fff9ef;
+}
+
+.toggles {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.toggleButton {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 2px solid #000000;
+  background: #ffffff;
+  /* box-shadow: 0 2px 0 #ccb38640; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s;
+  outline: none;
+}
+.toggleButton:hover {
+  background: #ffeaca;
+}
+.icon {
+  width: 34px;
+  height: 34px;
+  /* object-fit: cover; */
+  /* border: 1.8px solid #ccb386;
+  background: #fff; */
+}
+.toggleButton:last-child .icon {
+  border-radius: 50%;
+  /* border: 2.2px solid #ccb386; */
+}
+
+/* 본문 영역 */
+.mainContent {
+  flex: 1; /* 남은 공간 모두 차지 */
+  padding: 32px 24px 38px 24px;
+  display: flex;
+  flex-direction: row;
+  gap: 22.5px;
+  overflow: hidden; /* 스크롤바 숨김 */
+}

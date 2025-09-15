@@ -1,0 +1,101 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.modalContainer {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #FDF4E8;
+  border: 2.5px solid #222;
+  border-radius: 13px;
+  width: 264px;
+  padding: 15px;
+  box-shadow: 0 8px 60px rgba(34, 34, 34, 0.1);
+  pointer-events: auto;
+}
+
+.messageBox {
+  background: #fff;
+  border: 2px solid #222;
+  border-radius: 9px;
+  padding: 13px 13px;
+  margin-bottom: 13px;
+  text-align: center;
+}
+
+.messageText {
+  color: #222;
+  font-weight: 700;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.buttonContainer {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+}
+
+.button {
+  background: #fff;
+  border: 2px solid #222;
+  border-radius: 9px;
+  padding: 5px 13px;
+  color: #222;
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 62px;
+}
+
+.button:hover {
+  background: #f5f5f5;
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.acceptButton {
+  composes: button;
+  background: #B02C1B;
+  color: #fff;
+  border-color: #B02C1B;
+}
+
+.acceptButton:hover {
+  background: #8a2315;
+  border-color: #8a2315;
+}
+
+.declineButton {
+  composes: button;
+}
+
+.closeButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #666;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.closeButton:hover {
+  background: rgba(0, 0, 0, 0.1);
+}

@@ -1,0 +1,450 @@
+/* ===== 무대(root) ===== */
+.stage {
+  /* 공통 패딩(상하좌우 동일) */
+  --tile-pad: 16px; /* ▶ 패딩을 16px로 증가하여 더 균등하게 */
+  --panel-radius: 10px;
+
+  position: absolute;
+  top: 56px;
+  left: 0px;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+
+  /* Layout의 mainContent 패딩 구조를 반영하여 상단 패딩 조정 */
+  padding: 32px var(--tile-pad) var(--tile-pad) var(--tile-pad);
+  box-sizing: border-box;
+}
+
+/* ===== 상단: (라운드/키워드 + [AI | 내이미지 | 내카메라] + 컨트롤) ===== */
+.topRow {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 20%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+  /* 상단 패딩 조정에 맞춰 마진 제거 */
+  margin-bottom: 0;
+  justify-content: center;
+}
+
+/* 라운드 뱃지 + 키워드 바 */
+.keywordTimer {
+  width: 100%;
+  display: grid;
+  grid-template-rows: auto 14px;
+}
+
+.keywordRow {
+  display: flex;
+  grid-template-columns: 240px 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+/* 키워드바 */
+.keywordBar {
+  background: #b02c1b;
+  border: 2px solid #000;
+  border-radius: 5px;
+  margin-top: 5px;
+  margin-left: 76px;
+  width: 200px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--tile-pad);
+}
+.timerTrack {
+  height: 10px;
+  border-radius: 5px;
+}
+
+/* 상단 오른쪽: [AI | 내이미지 | 내카메라] + 컨트롤 */
+.selfAiRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+}
+
+/* === 타일 공통 패딩(상하좌우 동일) === */
+.aiTile,
+.myStillTile,
+.myCamTile,
+.leftRailSlotTop,
+.leftRailSlotMid,
+.leftRailSlotBot,
+.rightRailSlotTopRemote,
+.rightRailSlotMid,
+.rightRailSlotBot,
+.voteCard {
+  /* Removed padding to allow images/videos to fill completely */
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 개별 타일 크기 */
+.aiTile,
+.myStillTile {
+  width: 170px;
+  height: 121px;
+  background: #000;
+  border: 2px solid #b02c1b;
+  border-radius: 5px;
+  box-shadow: 0 4px 4px #00000040;
+  overflow: hidden;
+}
+
+.myCamTile {
+  width: 170px;
+  height: 121px; /* ▶ 우측 레일과 정확히 동일한 크기 */
+  background: #000;
+  border: 2px solid #b02c1b;
+  border-radius: 5px;
+  box-shadow: 0 4px 4px #00000040;
+  overflow: hidden;
+  /* 오른쪽 카메라들과 정확한 수직 정렬을 위해 마진 완전 제거 */
+  margin: 0;
+}
+
+/* 버튼 칼럼 */
+.controlsInline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.voteButton,
+.chatButton{
+  background: #b02c1b;
+  border: 2px solid #000;
+  border-radius: 10px;
+  width: 110px;
+  height: 32px;
+  color: #fff;
+  font-weight: 700;
+  z-index: 3;
+  position: relative; /* 읽지 않은 메시지 배지를 위한 상대 위치 */
+}
+
+.avRow {
+  width: 110px;            /* chatButton과 동일 폭 */
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 55px 두 버튼이 양끝 배치 */
+  gap: 4px;                  /* 필요시 4~8px로 조절 가능 */
+}
+
+.micButton,
+.camButton{
+  background: #b02c1b;
+  border: 2px solid #000;
+  border-radius: 10px;
+  width: 55px;
+  height: 32px;
+  color: #fff;
+  font-weight: 700;
+  z-index: 3;
+}
+
+.iconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconImg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.btnLabel {
+  display: grid;
+  text-align: center;
+  line-height: 32px;
+}
+
+/* 읽지 않은 메시지 배지 */
+.unreadBadge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff4444;
+  color: white;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  z-index: 4;
+}
+
+/* ===== 본문: 좌/중앙/우 ===== */
+.bodyRow {
+  left: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 170px 716px 170px;
+  column-gap: 32px;
+  align-items: start;
+  /* 상단 패딩 조정에 맞춰 마진 조정 */
+  margin-top: 16px;
+  top: 0px;
+  position: relative;
+  z-index: 0;
+}
+
+/* VoteCard 영역의 하얀 배경을 좌우 레일 높이와 정확히 맞추고 좌우 확장 */
+.bodyRow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* 좌우를 더 넓게 확장 */
+  left: calc(170px + 8px);
+  width: calc(700px + 48px);
+  height: 400px;
+  background: #fff;
+  /* border: 2px solid #000; */
+  border-radius: var(--panel-radius);
+  box-shadow: 0 1px 1px #00000040;
+  z-index: 0;
+  margin-left: 6px;
+}
+
+/* 실제 콘텐츠는 패널 위로 */
+.leftRail,
+.rightRail {
+  position: relative;
+  z-index: 1;
+}
+
+.voteGrid {
+  position: relative;
+  padding: 5px;
+  z-index: 1;
+}
+
+/* 좌 레일 - 높이 조정으로 우측과 대칭 */
+.leftRail {
+  display: grid;
+  grid-template-rows: 121px 121px 121px; /* ▶ 우측과 동일한 높이로 통일 */
+  row-gap: var(--tile-pad); /* ▶ 간격도 통일된 패딩 사용 */
+}
+.leftRailSlotTop,
+.leftRailSlotMid,
+.leftRailSlotBot {
+  background: #000;
+  border: 2px solid #b02c1b;
+  border-radius: 5px;
+  box-shadow: 0 4px 4px #00000040;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+/* 중앙 투표 3x2 */
+.voteGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 224px);
+  grid-template-rows: repeat(2, 180px);
+  /* 패딩을 늘려서 좌우 레일과 높이를 맞춤 */
+  padding: calc(12px);
+  gap: 20px;
+  justify-content: center;
+  align-content: center;
+}
+.voteCard {
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 10px;
+  box-shadow: 0 4px 4px #00000040;
+  overflow: hidden;
+}
+.voteCard img {
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 우 레일 */
+.rightRail {
+  display: grid;
+  grid-template-rows: 121px 121px 121px;
+  row-gap: var(--tile-pad); /* ▶ 간격도 통일된 패딩 사용 */
+}
+.rightRailSlotTopRemote,
+.rightRailSlotMid,
+.rightRailSlotBot {
+  background: #000;
+  border: 2px solid #b02c1b;
+  border-radius: 5px;
+  box-shadow: 0 4px 4px #00000040;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 컨트롤 & 라운드 뱃지 (기존 유지) ===== */
+.controlsRow {
+  position: absolute;
+  left: 20px;
+  top: 200px;
+  width: 1160px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.roundBadgeWrap {
+  position: relative;
+  width: 140px;
+  height: 60px;
+}
+.roundBadge {
+  background: #b02c1b;
+  border: 2px solid #000;
+  border-radius: 10px;
+  position: absolute;
+  inset: 0;
+}
+.roundText {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-family: "Cafe24 PRO UP-Regular", Helvetica;
+  font-size: 24px;
+}
+
+/* ===== 공통 ===== */
+.videoTile {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+.videoTile video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.videoLabel {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 10;
+}
+.fitCover {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;      
+  object-position: center;  
+  display: block;
+  background: #000;         
+}
+
+/* Added placeholder styling to fill container */
+.placeholder {
+  width: 100%;
+  height: 100%;
+  background: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+}
+
+.chatDock {
+  position: fixed;
+  right: 260px;
+  top: 24px;
+  width: 360px;
+  max-width: 90vw;
+  z-index: 40;
+}
+
+.selectable {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.selectable:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 8px rgba(0,0,0,0.4);
+}
+
+/* 비활성 상태 */
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 선택된 카드 강조 */
+.selected {
+  border: 3px solid #1b6db0;
+  box-shadow: 0 0 10px rgba(27, 109, 176, 0.8);
+}
+
+/* 투표 완료 상태 */
+.voted {
+  position: relative;
+}
+.voted::after {
+  content: "✔";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #1b6db0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+
+.keywordText {
+  width: 100%;
+  text-align: center; /* 중앙 정렬 */
+  font-family: 'Cafe24 Ssurround', 'Cafe24 Dangdanghae', 'Cafe24 Ohsquare', sans-serif; /* 예쁜 한글 폰트들 */
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 59px; /* 바 높이에 맞춰 수직 중앙 정렬 */
+}
+
+.keywordEmpty {
+  width: 100%;
+  text-align: center;
+  font-family: 'Cafe24 Ssurround', 'Cafe24 Dangdanghae', 'Cafe24 Ohsquare', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #fff;
+  line-height: 59px;
+}
+
+.voteButton:hover,
+.chatButton:hover,
+.micButton:hover,
+.camButton:hover {
+  background: #8c2114; /* 더 어두운 빨강 톤 */
+  transform: scale(1.05); /* 살짝 확대 */
+  box-shadow: 0 0 2px; /* 그림자 강조 */
+  cursor: pointer;
+}

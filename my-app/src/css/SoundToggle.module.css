@@ -1,0 +1,162 @@
+/* 패널 컨테이너 */
+.panel {
+  position: absolute;
+  width: 200px;
+  height: 140px;
+  background: #f9f2e9; /* 연한 아이보리 */
+  border: 2px solid #0b0b0b;
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  box-sizing: border-box;
+  top: 120px;
+  right: 0px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.divider {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 2px solid #0b0b0b;
+}
+
+.title {
+  text-align: left;
+  padding: 0 0 0 37px;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  color: #0b0b0b;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+  margin-top: 1.5px; /* 캡쳐 요소 1px 하향 조정 */
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sliderShell {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* range 기본 스타일 제거 */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px; /* 외곽 높이 */
+  background: transparent; /* 실제 트랙은 runnable-track에서 */
+  margin-top: 1.5px; /* 캡쳐 요소 1px 하향 조정 */
+}
+
+/* WebKit (Chrome, Edge, Safari) */
+.slider::-webkit-slider-runnable-track {
+  height: 16px;
+  border-radius: 5px;
+  border: 2px solid #0b0b0b; /* 검정 외곽선 */
+  background:
+    /* 중앙 흰색 바 (2px, 양끝 여백 유지) */
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 1.5px),
+      #ffffff calc(50% - 1.5px),
+      #ffffff calc(50% + 1.5px),
+      transparent calc(50% + 1.5px)
+    )
+    center / calc(100% - 18px) 100% no-repeat,
+    /* 붉은 트랙 */
+    #b53425;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  margin-top: 1px; /* 트랙 중앙 정렬 보정 (작아진 만큼 약간 더 아래) */
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Firefox */
+.slider::-moz-range-track {
+  height: 16px;
+  border-radius: 10px;
+  border: 2px solid #0b0b0b;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 1.5px),
+      #ffffff calc(50% - 1.5px),
+      #ffffff calc(50% + 1.5px),
+      transparent calc(50% + 1.5px)
+    )
+    center / calc(100% - 18px) 100% no-repeat,
+    #b53425;
+}
+
+.slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+.muteButton {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 2px solid #0b0b0b;
+  border-radius: 30%;
+  cursor: pointer;
+}
+
+.muteButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.closeArea {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+}
+
+.closeBtn {
+  width: 18px;
+  height: 18px;
+  background-color: #f24e1e;
+  border: 1px solid #000;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+

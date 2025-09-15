@@ -1,0 +1,185 @@
+/* Overlay center */
+.overlay{
+    position:fixed; inset:0;
+    background:rgba(0,0,0,.4);
+    display:grid; place-items:center;
+    z-index:1000;
+  }
+  
+  /* 더 이상 상단 여백 필요 없음(타이틀이 박스 안으로 들어옴) */
+  .popup{
+    width:100vw;
+    display:grid; justify-items:center; align-items:start;
+    background:transparent;
+    padding-top:0;
+  }
+  
+  /* ====== Outer container (600x400 고정) ====== */
+  .container{
+    position:relative;
+    width:600px; height:500px;          /* ← 요구 사이즈 고정 */
+    background:#F9DDBC;
+    border:3px solid #000; border-radius:18px;
+    padding:16px 18px 18px;              /* 내부 여백만 */
+    box-sizing:border-box;
+    overflow:hidden;                     /* 넘치는 요소 깔끔히 가림 */
+  }
+  
+  /* ====== Title pill: 박스 안에서 중앙 정렬 ====== */
+  .titleBadge{
+    position:static;                     /* 절대배치 제거 */
+    margin:0 auto 8px;                   /* 박스 안에 들어오게 */
+    background:#b02c1b;
+    border:3px solid #000; 
+    border-radius:14px;
+    padding:8px 20px;
+    display:flex; 
+    align-items:center; 
+    justify-content:center;
+    width:fit-content;
+  }
+  .titleText{
+    color:#fff;
+    font-family:"Cafe24 PRO UP-Regular","Gmarket Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:22px; 
+    font-weight:800; 
+    letter-spacing:-.02em; 
+    white-space:nowrap;
+  }
+  
+  /* ====== Timer: 우상단 작은 원 (박스 안쪽) ====== */
+  .timer{
+    position:absolute;
+    top:10px;
+    right:10px;
+    left:auto;
+    width:24px; 
+    height:24px;
+    background:#f24e1e; 
+    color:#fff;
+    border:2px solid #000; 
+    border-radius:50%;
+    display:flex; 
+    align-items:center; 
+    justify-content:center;
+    font-size:12px; 
+    font-weight:800;
+    line-height:1;
+    font-variant-numeric: tabular-nums;  /* 숫자 폭 흔들림 방지 */
+  }
+  
+  /* 숫자만 살짝 이동 (→1px, ↑2px) */
+  .timerTextInner{
+    position:relative;
+    transform:translate(1px,-2px);
+    pointer-events:none;
+  }
+  
+  /* ====== Inner panel ====== */
+  .mainContent{
+    background:#fff8f0;
+    border:3px solid #000; border-radius:12px;
+    padding:16px 16px 30px;
+    height:calc(100% - 50px);            /* 타이틀/패딩 제외 높이 채움 */
+    box-sizing:border-box;
+    display:flex; 
+    flex-direction:column;
+  }
+  
+  /* Header(키워드) – 상단 흰 영역 + 하단 굵은 라인 */
+  .keywordSection{
+    background:#fff;
+    border:none; border-bottom:3px solid #000;
+    border-radius:0;
+    padding:16px 8px 12px;
+    margin:0 0 10px;
+    text-align:center;
+  }
+  .keywordLabel{ font-size:14px; font-weight:800; color:#333; margin-bottom:4px; }
+  .keywordText{ font-size:24px; font-weight:900; color:#000; letter-spacing:-.02em; }
+  
+  /* ====== Images row ====== */
+  .imageComparison{
+    display:grid; grid-template-columns:1fr 1fr; gap:14px;
+    align-items:start;
+    flex:1;                              /* 남은 세로공간 채우기 */
+    padding-top:10px;
+  }
+  
+  /* 라벨 기준 잡을 컨테이너는 남겨두되 '보이는 컨테이너' 역할은 제거 */
+  .imageSection{ position:relative; }
+  .imageContainer{
+    position:relative;                   /* 라벨 absolute 기준용 */
+    padding:0; background:transparent;   /* 컨테이너 없앤 효과 */
+    border:none; border-radius:0;
+    box-shadow:none;
+  }
+  
+  /* 빨간 라벨(이미지 상단에 겹침) */
+  .imageLabel{
+    position:absolute; 
+    top:-14px; 
+    left:50%; 
+    transform:translateX(-50%);
+    background:#b02c1b; 
+    color:#fff;
+    padding:6px 12px;
+    border:2px solid #000; 
+    border-radius:10px;
+    font-size:12px; 
+    font-weight:800; 
+    white-space:nowrap;
+  }
+  
+  /* ====== 이미지 자체가 카드 역할 ====== */
+  .winnerImage{
+    display:block;
+    width:90%;
+    height:calc(180px * 0.8);   /* 162px */
+    margin:10px auto;           /* 600x400 레이아웃에 맞춘 높이 */
+    object-fit:cover;
+    border:2px solid #000; 
+    border-radius:12px;         /* 컨테이너-이미지 사이 틈 제거 */
+    box-shadow:0 2px 0 #000;    /* 아래쪽 두툼한 그림자 */
+  }
+  .aiImage{
+    display:block;
+    width:90%;
+    height:calc(180px * 0.8);   /* 162px */
+    margin:10px auto;           /* 600x400 레이아웃에 맞춘 높이 */
+    object-fit:contain;
+    object-position: center;  
+    border:2px solid #000; 
+    border-radius:12px;         /* 컨테이너-이미지 사이 틈 제거 */
+    box-shadow:0 2px 0 #000; 
+  }
+
+  .rateSection {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 10px;
+}
+
+.rateBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.rateLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.rateValue {
+  font-size: 20px;
+  font-weight: 900;
+  color: #b02c1b;   /* 강조 색상 */
+}

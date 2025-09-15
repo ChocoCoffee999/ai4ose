@@ -1,0 +1,261 @@
+/* FriendPanel.module.css - 친구 패널 전용 스타일 */
+
+.panel {
+  position: absolute;
+  width: 240px;            /* 고정 너비 */
+  height: 200px;           /* 높이를 줄여서 5명만 보이도록 조정 */
+  background: transparent; /* 뒤 배경 박스 제거 */
+  border: none;            /* 뒤 테두리 제거 */
+  box-shadow: none;        /* 그림자 제거 */
+  overflow: hidden;
+  font-family: "Gmarket Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  display: flex;           /* 하단 컨텐츠가 남은 영역 채우도록 */
+  flex-direction: column;
+  z-index: 1000;
+  top: 120px;
+  right: 0px;
+}
+
+/* 탭 바 */
+.tabs {
+  display: flex;
+  gap: 0;                 /* 탭들 간 공백 제거 */
+  padding: 0;              /* 탭과 컨텐츠 사이 공백 제거 */
+  margin: 0;
+}
+
+.tabButton {
+  flex: 1;
+  height: 26px;
+  background: #ffffff;
+  border: 2px solid #000;
+  border-bottom: none;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  margin: 0;               /* 좌우 여백 제거 */
+  margin-bottom: -2px;     /* 컨텐츠 보더와 맞닿게 */
+}
+
+/* 인접 탭 사이 경계선 공유 (이중선 방지) */
+.tabButton + .tabButton { border-left: 0; }
+
+.tabActive {
+  background: #fff8f0; /* 선택 탭 배경 */
+}
+
+/* 내부 컨텐츠 영역 */
+.content {
+  padding: 8px;             /* 여백만 유지 */
+  background: #fff8f0;      /* 패널 배경 색상 */
+  border: 2px solid #000;   /* 아래 영역에만 보더 */
+  border-top: 0;            /* 윗변 보더 제거 → 탭과 붙도록 */
+  border-radius: 0 0 10px 10px; /* 하단만 라운드 */
+  flex: 1;                 /* 패널의 남은 공간 모두 사용 */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;           /* flex overflow 활성화 */
+}
+
+/* 검색 영역 (친구신청 탭 상단) */
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.searchInput {
+  flex: 1;
+  height: 32px;
+  border: 2px solid #000;
+  border-radius: 8px;
+  padding: 0 10px;
+  background: #fff;
+}
+
+.searchBtn {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #000;
+  border-radius: 8px;
+  background: #b02c1b url(../assets/search_icon.png) center/16px 16px no-repeat;
+  cursor: pointer;
+}
+
+/* 리스트 스크롤 박스 */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px 0;      /* 오른쪽 여백 제거, 하단 여백만 유지 */
+  overflow-y: auto;        /* 스크롤을 auto로 변경하여 필요할 때만 표시 */
+  scrollbar-width: none;   /* FF 스크롤바 완전 숨김 */
+  background: transparent; 
+  border: none;
+  border-radius: 0;
+  flex: 1;                 /* 가능한 공간 채움 */
+  min-height: 0;           /* 스크롤 동작 보장 */
+  max-height: 140px;       /* 5명의 친구가 보이는 최대 높이 설정 */
+}
+
+/* WebKit 스크롤바 완전 숨김 */
+.list::-webkit-scrollbar { 
+  width: 0; 
+  height: 0; 
+}
+
+.list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.list::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+/* 스크롤이 필요하지 않을 때 스크롤바 숨김 */
+.list.noScroll {
+  overflow-y: hidden;
+}
+
+.list.noScroll::-webkit-scrollbar {
+  width: 0;
+}
+
+.list.noScroll {
+  scrollbar-width: none;
+}
+
+/* 커스텀 레일 래퍼 - 완전히 숨김 */
+.scrollWrap { position: relative; flex: 1; min-height: 0; }
+.rail {
+  display: none; /* 커스텀 스크롤 UI 완전 숨김 */
+}
+
+/* 스크롤이 필요하지 않을 때 레일 숨김 */
+.rail.hidden {
+  display: none;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 25px;         /* 카드 세로 높이 축소 */
+  padding: 6px 10px;        /* 위아래 여백 축소 */
+  margin: 0 6px 6px 6px;    /* 카드 간 간격도 축소 */
+  background: #ffffff;
+  border: none;             /* 카드 외곽 보더 제거 */
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.12); /* 모든 카드 동일한 그림자 */
+}
+
+.listItem:last-child { margin-bottom: 6px; } /* 마지막 카드도 그림자 보이도록 하단 공간 확보 */
+
+.avatar {
+  width: 25px;              /* 프로필 이미지 축소 */
+  height: 25px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eee;
+}
+
+.nickname {
+  flex: 1;
+  font-weight: 500;
+  font-size: 12px;          /* 이름 크기 축소 */
+  color: #000;
+}
+
+/* 온라인/오프라인 표시 */
+.presence {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1px solid #435043; /* 기본은 테두리만 = 오프라인 */
+}
+
+.online { background: #4caf50; }
+.offline { background: transparent; }
+
+/* 액션 버튼(수락/삭제) - 받은신청 탭 */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iconBtn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background-color: #ffffff;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 14px 14px;
+  cursor: pointer;
+}
+
+.iconAccept {
+  background-color: #b02c1b;                /* 수락: 빨간색 */
+  background-image: url(../assets/checkbox_icon.png);
+}
+.iconDelete {
+  background-color: #bababa;                /* 삭제: 회색 */
+  background-image: url(../assets/delete_icon.png);
+}
+
+/* 친구신청 버튼 */
+.requestBtn {
+  min-width: 56px;
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: #b02c1b;
+  color: #fff;
+  font-weight: 500;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.requestBtnDone {
+  min-width: 68px;
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: #d9d9d9;
+  color: #000000;
+  font-weight: 500;
+  font-size: 12px;
+  cursor: not-allowed;
+}
+
+/* 이미 친구 배지 */
+.badgeFriend {
+  min-width: 68px;
+  height: 26px;
+  padding: 0 2px;
+  border: none;
+  border-radius: 6px;
+  background: #d9d9d9;
+  color: #000000;
+  font-weight: 400;
+  font-size: 12px;
+  cursor: not-allowed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 빈 결과/메시지 */
+.helperText {
+  padding: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+

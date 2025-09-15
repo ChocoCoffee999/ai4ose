@@ -1,0 +1,91 @@
+.container {
+  position: absolute;
+  width: 200px;
+  height: 120px;
+  background: #ffffff;
+  border: 2px solid #000;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  overflow: hidden;
+  z-index: 1000;
+  top: 120px;
+  right: 0px;
+}
+
+.header {
+  height: 50px;
+  background: #b02c1b; /* 상단 레드 영역 */
+  border-bottom: 2px solid #000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 22px; /* 비율 유지 축소 */
+  position: relative;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #f5f5f5;
+  border: 1px solid #000;
+}
+
+.nickname {
+  color: #ffffff;
+  font-family: "Cafe24 PRO UP-Regular", Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  padding-left: 5px;
+}
+
+.closeButton {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 18px;
+  height: 18px;
+  background-color: #f24e1e;
+  border: 1px solid #000;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.body {
+  height: calc(120px - 50px);
+  display: flex;
+  align-items: flex-start;   /* 위로 조금 */
+  justify-content: center;   /* 가로 중앙 */
+  gap: 8px;
+  padding: 14px 8px 0;      /* 위로 6px 여백만 */
+  background: #fff;
+}
+
+.button {
+  width: 74px; /* 비율 축소 */
+  height: 28px;
+  border-radius: 12px;
+  border: 2px solid #000;
+  font-family: "Gmarket Sans-Medium", Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+
+.editButton {
+  background: #b02c1b;
+  color: #ffffff;
+}
+
+.logoutButton {
+  background: #d9d9d9;
+  color: #a0a0a0;
+}
+

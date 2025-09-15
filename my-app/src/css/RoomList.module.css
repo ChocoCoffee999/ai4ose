@@ -1,0 +1,149 @@
+.listRoot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #B02C1B #f8f0e8;
+}
+
+.listRoot::-webkit-scrollbar {
+  width: 8px;
+}
+
+.listRoot::-webkit-scrollbar-track {
+  background: #f8f0e8;
+  border-radius: 4px;
+}
+
+.listRoot::-webkit-scrollbar-thumb {
+  background: #B02C1B;
+  border-radius: 4px;
+}
+
+.listRoot::-webkit-scrollbar-thumb:hover {
+  background: #8a2315;
+}
+
+.card {
+  background: #fff7ef;
+  border: 2px solid #000;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 2px 0 #00000040;
+}
+
+.roomInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.titleContainer {
+  background: #ffffff;
+  border: 2px solid #000;
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.keyIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 16px;
+  color: #000;
+  flex: 1;
+  text-align: left;
+}
+
+.metaContainer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.metaBox {
+  background: #ffffff;
+  border: 2px solid #000;
+  border-radius: 8px;
+  padding: 5px 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  width: 45px;
+  justify-content: center;
+}
+
+.metaIcon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.metaBox span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #000;
+}
+
+.joinButton {
+  width: 70px;
+  height: 85px;
+  padding: 0;
+  border: 2px solid #000;
+  border-radius: 10px;
+  background: #b02c1b;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.disabledLikeInGame { /* 게임중과 동일한 비주얼, 클릭 불가 */
+  width: 70px;
+  height: 85px;
+  padding: 0;
+  border: 2px solid #000;
+  border-radius: 10px;
+  background: #c7b9af;
+  color: #333;
+  font-weight: 800;
+  cursor: not-allowed;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inGameButton { /* 게임중 버튼 비주얼 */
+  width: 66px;
+  height: 81px;
+  padding: 0;
+  border: 2px solid #000;
+  border-radius: 10px;
+  background: #c7b9af;
+  color: #333;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+

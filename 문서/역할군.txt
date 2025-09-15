@@ -1,0 +1,14 @@
+김승호 : 시그널 서버 구성 
+	1. 방 구성에 대한 WebSocket 사용
+	2. Redis를 통한 상태 저장
+	3. 해당 구성에 대한 흐름도 제작 중
+
+김건 : infra architecture 구성 및 ai process api 화
+	1. be 구조 전체적인 infra architecture 구성
+	2. ai service api로 변경
+	3. ai service upgrade
+
+유환태 : WAS 설계 및 WebRTC 구성
+	1. 화상채팅을 위한 WebRTC 구성
+	2. WebRTC 샘플 프로젝트 진행 예정
+	3. WAS 설계 진행 예정

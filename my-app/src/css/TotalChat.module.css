@@ -1,0 +1,112 @@
+.root {
+  width: 231px;
+  height: 515px;
+  border: 3px solid #000;
+  background: #ffe6cc;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 0 #00000040;
+}
+
+.title {
+  font-weight: 800;
+  padding: 18px 15px;
+  border-bottom: 2px solid #000;
+  border-radius:  9px 9px 0px 0px;
+  background: #B02C1B;
+  color: white;
+  text-align: center;
+  font-size: 18px;
+}
+
+.messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  background: #fff7ef;
+  font-size: 13px;
+}
+
+/* 스크롤바 스타일링 */
+.messages::-webkit-scrollbar {
+  width: 9px;
+}
+
+.messages::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.messages::-webkit-scrollbar-thumb {
+  background: #B02C1B;
+  border-radius: 4px;
+}
+
+.messages::-webkit-scrollbar-thumb:hover {
+  background: #8a1f15;
+}
+
+
+
+.messages > div {
+  margin-bottom: 2px;
+}
+
+.inputRow {
+  padding: 8px;
+  border-top: 2px solid #000;
+  border-radius: 0px 0px 12px 12px;
+  display: flex;
+  background: #ffe6cc;
+}
+
+.textInput {
+  flex: 1;
+  padding: 2px 2px 2px 6px;
+  border: 2px solid #000;
+  border-radius: 7px;
+  margin-right: 6px;
+}
+
+.sendButton {
+  margin-left: 0px;
+  padding: 7px;
+  border: 2px solid #000;
+  border-radius: 7px;
+  background: #B02C1B;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.replyIcon {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+
+.tagGlobal {
+  display: inline-block;
+  padding: 2px 7px;
+  margin-right: 7px;
+  border: 2px solid #000;
+  border-radius: 7px;
+  background: #FFF8F0; /* 전체 채팅 네임택 배경 */
+  color: #000;
+}
+
+.tagWhisper {
+  display: inline-block;
+  padding: 0px 2px;
+  margin-right: 7px;
+  border: 1px solid #000;
+  border-radius: 4px;
+  background: #B02C1B; /* 귓속말 네임택 배경 */
+  color: #fff;
+  font-size: 11px;
+}
+

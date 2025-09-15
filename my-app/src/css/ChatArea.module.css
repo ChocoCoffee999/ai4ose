@@ -1,0 +1,134 @@
+.root {
+  width: 100%;
+  /* min-height: 120px;
+  max-height: 220px; */
+  height: 120px;
+  border-radius: 15px;
+  background: #ffe6cc;
+  border: 2.5px solid #b02c1b;
+  box-shadow: 0 4px 12px #b98c5840;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.messages {
+  flex: 1;
+  padding: 10px 12px 5px 16px;
+  background: #fff7ef;
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+/* 스크롤바 */
+.messages::-webkit-scrollbar {
+  width: 8px;
+}
+.messages::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+.messages::-webkit-scrollbar-thumb {
+  background: #B02C1B;
+  border-radius: 4px;
+}
+.messages::-webkit-scrollbar-thumb:hover {
+  background: #8a1f15;
+}
+
+.empty {
+  color: #888;
+  text-align: center;
+  margin: 30px 0 10px 0;
+  font-size: 13px;
+}
+
+.messageLine {
+  margin-bottom: 5px;
+  display: flex;
+  align-items: baseline;
+  word-break: break-word;
+}
+
+.nick {
+  font-weight: 700;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.body {
+  color: #222;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+
+.tagWhisper {
+  display: inline-block;
+  padding: 0px 2px;
+  margin-right: 6px;
+  border: 1px solid #000;
+  border-radius: 4px;
+  background: #B02C1B; /* 귓속말 네임택 배경 */
+  color: #fff;
+  font-size: 10px;
+}
+
+.whisperTo {
+  color: #a259ff;
+  font-weight: 600;
+  font-size: 12px;
+  margin-right: 4px;
+}
+
+.inputRow {
+  padding: 3px 6px;
+  padding-right: 15px;
+  /* border-top: 2px solid #b02c1b; */
+  border-radius: 0 0 15px 15px;
+  display: flex;
+  background: #fff7ef;
+  align-items: center;
+  gap: 3px;
+}
+
+.textInput {
+  flex: 1;
+  padding: 8px;
+  border: 2px solid #b02c1b;
+  border-radius: 15px;
+  font-size: 12px;
+  background: #fff;
+  margin-right: 4px;
+  box-shadow: 0 1px 4px #b98c581a;
+}
+
+.sendButton {
+  padding: 5px;
+  border: 2px solid #B02C1B;
+  border-radius: 7px;
+  background: #B02C1B;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  transition: background 0.14s;
+}
+
+.sendButton:hover {
+  background: #8a1f15;
+}
+
+.replyIcon {
+  width: 16px;
+  height: 16px;
+  filter: brightness(0) invert(1);
+}
+
+.error {
+  color: #b02c1b;
+  font-size: 12px;
+  padding: 5px 12px;
+  font-weight: 700;
+}

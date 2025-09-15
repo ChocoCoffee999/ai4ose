@@ -1,0 +1,98 @@
+/* 전역 스타일 리셋 */
+:global(body) {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+:global(html) {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.introPage {
+  align-items: center;
+  background-color: #ffffff;
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  width: 100vw;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.overlapWrapper {
+  background-color: #ffffff;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+.overlap {
+  background-image: url(../assets/BG_1.png);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+.startButton {
+  all: unset;
+  box-sizing: border-box;
+  height: 42px;
+  position: absolute;
+  left: 50%;
+  top: 65%;
+  transform: translateX(-50%);
+  width: 162px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #f9ddbc;
+  border: 2px solid #000000;
+  border-radius: 10px;
+  box-shadow: 0px 4px 4px #00000040;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.startButton:hover {
+  height: 46px;
+  width: 166px;
+  transform: translateX(-50%) translateY(-2px);
+  background-color: #b02c1b;
+}
+
+.textWrapper {
+  color: #000000;
+  font-family: "Cafe24 PRO UP-Regular", Helvetica;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: normal;
+  text-align: center;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.startButton:hover .textWrapper {
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.logo {
+  aspect-ratio: 2.05;
+  height: auto;
+  max-height: 40vh;
+  width: auto;
+  max-width: 50vw;
+  object-fit: contain;
+  position: absolute;
+  left: 50%;
+  top: 25%;
+  transform: translateX(-50%);
+}

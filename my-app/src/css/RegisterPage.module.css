@@ -1,0 +1,317 @@
+/* RegisterPage.module.css - 회원가입 페이지 전용 스타일 */
+
+.registerPage {
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.overlap {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url(../assets/BG_1.png);
+  background-position: 50% 50%;
+  background-size: cover;
+  z-index: 0;
+  opacity: 0.7;
+}
+
+.centerBox {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: auto;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.backRec {
+  height: 500px;
+  left: 341px;
+  position: absolute;
+  top: 157px;
+  width: 663px;
+}
+
+.overlapGroup {
+  height: 449px;
+  position: relative;
+}
+
+.backRectangle {
+  background-color: #ffecd4;
+  border: 2px solid;
+  border-color: #000000;
+  border-radius: 30px;
+  height: 405px;
+  left: 0;
+  position: absolute;
+  top: 44px;
+  width: 597px;
+}
+
+.img {
+  aspect-ratio: 1.5;
+  height: 180px;
+  left: 290px;
+  object-fit: cover;
+  position: absolute;
+  top: 60px;
+  opacity: 0.8; /* 흐리게 */
+  width: auto;
+}
+
+/* 전체 컨테이너 */
+.div {
+  background-color: #f9ddbc;
+  border: 1px solid;
+  border-color: #000000;
+  border-radius: 15px;
+  height: 200px;
+  left: 640px;
+  position: absolute;
+  top: 280px;
+  width: 380px;
+  padding: 20px;
+  transform: translateX(-50%);
+}
+
+/* 각 필드 라인 (label + input + button) */
+.fieldRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  
+  justify-content: space-between;
+  width: 320px;
+  height: 30px;
+  gap: 8px;
+  margin-bottom: 12px;
+  margin-left: 30px; /* 오른쪽으로 이동 */
+}
+
+/* 마지막 fieldRow는 margin-bottom 제거 */
+.fieldRow:last-child {
+  margin-bottom: 0;
+}
+
+/* 라벨 박스 */
+.labelBox {
+  background-color: #b02c1b;
+  color: white;
+  font-family: "Cafe24 PRO UP-Regular", Helvetica, sans-serif;
+  font-weight: bold;
+  font-size: 12px;
+  width: 80px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+}
+
+/* input + button 감싸는 박스 */
+.inputWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 100%;
+  position: relative;
+}
+
+/* 인풋 필드 */
+.inputField {
+  flex: 1;
+  height: 100%;
+  padding: 0 10px;
+  border-radius: 5px;
+  border: 1px solid #000;
+  font-family: "Gmarket Sans-Medium", Helvetica;
+  font-size: 12px;
+  background-color: #fff;
+}
+
+/* 인증 / 확인 버튼 */
+.actionButton {
+  position: absolute;
+  right: 5px;
+  top: 50%; /* 상하 중앙 정렬 */
+  transform: translateY(-50%); /* 정확한 중앙 정렬 */
+  height: 20px;
+  width: 32px;
+  background-color: #b02c1b;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: "Gmarket Sans", sans-serif;
+}
+
+.actionButton:hover {
+  background-color: #a02010;
+}
+
+.actionButton:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* OK 버튼 */
+.okButton {
+  width: 80px;
+  height: 30px;
+  background-color: white;
+  border: 1px solid #000;
+  border-radius: 5px;
+  box-shadow: 0px 2px 4px #00000040;
+  cursor: pointer;
+  position: absolute;
+  left: 640px;
+  top: 550px; /* 더 아래로 이동 */
+  transform: translateX(-50%);
+}
+
+.okButton:hover {
+  background-color: #f5f5f5;
+}
+
+.okButton:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  color: #666666;
+}
+
+.okButtonText {
+  font-family: "Gmarket Sans-Medium", Helvetica;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  color: black;
+}
+
+/* 하단 버튼 가로 배치 래퍼 */
+.buttonsRow {
+  position: absolute;
+  left: 640px;
+  top: 545px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* OK 인라인 버튼 (가로 배치용) */
+.okButtonInline {
+  width: 80px;
+  height: 30px;
+  background-color: white;
+  border: 1px solid #000;
+  border-radius: 5px;
+  box-shadow: 0px 2px 4px #00000040;
+  cursor: pointer;
+}
+
+/* Google로 회원가입 버튼 (가로 배치용) */
+.googleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 80px;
+  height: 30px;
+  background: #ffffff;
+  border: 1px solid #000;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  cursor: pointer;
+}
+
+.googleIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.googleLabel {
+  font-family: "Gmarket Sans-Medium", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #3c4043;
+}
+
+.googleButton:hover { background: #f5f5f5; }
+
+.textWrapper6 {
+  color: #000000;
+  font-family: "Cafe24 PRO UP-Regular", Helvetica;
+  font-size: 30px;
+  font-weight: 600;
+  left: 640px;
+  letter-spacing: 0;
+  line-height: normal;
+  position: absolute;
+  top: 220px;
+  width: 200px;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.logo {
+  aspect-ratio: 2.05;
+  height: 117px;
+  left: 520px;
+  object-fit: cover;
+  position: absolute;
+  top: 61px;
+  width: 240px;
+}
+
+.closeButton {
+  background-color: #f24e1e;
+  border: 1px solid #000000;
+  border-radius: 12px;
+  height: 24px;
+  left: 893px;
+  position: absolute;
+  top: 218px;
+  width: 24px;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+/* 메시지 스타일 */
+.errorMessage {
+  position: absolute;
+  top: 505px;
+  left: 640px;
+  color: red;
+  font-size: 10px;
+  font-weight: bold;
+  transform: translateX(-50%);
+}
+
+.successMessage {
+  position: absolute;
+  top: 520px;
+  left: 640px;
+  color: green;
+  font-size: 12px;
+  font-weight: bold;
+  transform: translateX(-50%);
+}
+  

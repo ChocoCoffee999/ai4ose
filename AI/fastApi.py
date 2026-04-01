@@ -2,7 +2,7 @@
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Form, File, UploadFile, Request, HTTPException, Depends
 from fastapi.responses import JSONResponse
 from typing import List, Dict, Optional
-import os, re, json, time, secrets, hmac, hashlib, asyncio, shutil, traceback, itertools, uuid
+import os, re, torch, json, time, secrets, hmac, hashlib, asyncio, shutil, traceback, itertools, uuid
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 import logging
@@ -26,6 +26,7 @@ def clean_session_dir(parent_dir, session_name):
         shutil.rmtree(target, ignore_errors=True)
 
 def init_worker():
+    torch.set_num_threads(1)
     global MODEL
     cfg  = 'configs/wholebody_2d_keypoint/topdown_heatmap/coco-wholebody/td-hm_hrnet-w48_dark-8xb32-210e_coco-wholebody-384x288.py'
     # ckpt = 'https://download.openmmlab.com/mmpose/top_down/hrnet/hrnet_w48_coco_wholebody_384x288_dark-f5726563_20200918.pth'
@@ -44,7 +45,7 @@ def sync_analyze(session_dir, session_name, poseType):
         clean_session_dir('outs', session_name)
         clean_session_dir('preprocessing', session_name)
 
-executor = ProcessPoolExecutor(max_workers=4, initializer=init_worker)
+executor = ProcessPoolExecutor(max_workers=2, initializer=init_worker)
 
 # ====== 워커(데스크톱 GPU) 관리 (Reverse WebSocket) ======
 PSK = os.getenv("PSK", "change_me_to_long_random_psk____________________")
